@@ -5,7 +5,7 @@ from rich.table import Table
 from nutrition_searcher import FoodRequest, NutritionInfo, search_nutrition
 
 
-def build_meal_parser_agent() -> Agent[None, list[str]]:
+def build_meal_parser_agent() -> Agent[None, list[FoodRequest]]:
     """Agent that parses a meal description into a list of FoodRequest objects."""
     system_prompt = (
         "You are a meal parsing assistant. The user will describe what they ate. "
