@@ -229,8 +229,7 @@ class FoodDatabase:
 
 
 # Singleton instance
-_workspace_root = Path(__file__).resolve().parent
-_food_data_path = _workspace_root / "data" / "fda_foods.csv"
+_food_data_path = Path("/home/robert/nutrition-bot/data/fda_foods.csv")
 _database: FoodDatabase | None = None
 
 

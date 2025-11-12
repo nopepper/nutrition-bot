@@ -2,8 +2,7 @@ from pydantic_ai import Agent
 from rich.console import Console
 from rich.table import Table
 
-from nutrition_searcher import FoodRequest, NutritionInfo, search_nutrition
-
+from .nutrition_searcher import FoodRequest, NutritionInfo, search_nutrition
 
 def build_meal_parser_agent() -> Agent[None, list[FoodRequest]]:
     """Agent that parses a meal description into a list of FoodRequest objects."""

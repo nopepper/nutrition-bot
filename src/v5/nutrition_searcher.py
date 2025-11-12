@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelRetry
 from rich.console import Console
 
-from food_database import search_foods as search_foods_db
+from ..helper.food_database import search_foods as search_foods_db
 
 # Load environment variables from .env file
 load_dotenv()
