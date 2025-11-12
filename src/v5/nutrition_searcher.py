@@ -60,7 +60,7 @@ nutrition_agent = Agent(
 
 
 @nutrition_agent.tool
-def search_foods(keywords: str, ctx: RunContext[NutritionAgentState]) -> str:
+def search_foods(ctx: RunContext[NutritionAgentState], keywords: str) -> str:
     """Search for foods in the database by keywords."""
     Console().print(f"[blue][Search Foods Tool][/blue] keywords: {keywords}")
     result = ctx.deps.db.search_foods(keywords)

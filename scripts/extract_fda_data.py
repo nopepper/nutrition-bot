@@ -15,8 +15,8 @@ NUTRIENT_IDS = {
     "carbs": 1005,  # Carbohydrate, by difference (G)
 }
 
-DATA_DIR = Path(__file__).parent / "data" / "FoodData_Central_csv_2025-04-24"
-OUTPUT_FILE = Path(__file__).parent / "data" / "fda_foods.csv"
+DATA_DIR = Path(__file__).parent.parent / "data" / "FoodData_Central_csv_2025-04-24"
+OUTPUT_FILE = Path(__file__).parent.parent / "data" / "fda_foods.csv"
 
 
 def load_foods():
