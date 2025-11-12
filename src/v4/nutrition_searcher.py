@@ -9,7 +9,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Global database instance
 _data_path = Path(__file__).parent.parent.parent / "data" / "fda_foods.csv"
 _db = FoodDatabase.from_csv(_data_path)
 
@@ -56,7 +55,6 @@ def search_foods(keywords: str) -> str:
 
 
 def search_nutrition(food_request: FoodRequest) -> NutritionInfo:
-    """Search for nutrition information for a single food request."""
     Console().print(f"[green][Searcher Agent][/green] food_request: {food_request}")
     prompt = f"Find nutrition info for:\nName: {food_request.name}\nDetails: {food_request.details}"
     result = nutrition_agent.run_sync(prompt)

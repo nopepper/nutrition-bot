@@ -7,13 +7,13 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
+from .helper.food_database import FoodDatabase
 from .v1.main import process_meal as process_meal_v1
 from .v2.main import process_meal as process_meal_v2
 from .v3.main import process_meal as process_meal_v3
 from .v4.main import process_meal as process_meal_v4
 from .v5.main import process_meal as process_meal_v5
 from .v2.main import NutritionInfo
-from .helper.food_database import FoodDatabase
 
 load_dotenv()
 
@@ -96,7 +96,7 @@ def main() -> None:
 
     # v5: Full system with dependencies
     try:
-        data_path = Path(__file__).parent / "data" / "fda_foods.csv"
+        data_path = Path(__file__).parent.parent / "data" / "fda_foods.csv"
         db = FoodDatabase.from_csv(data_path)
         try:
             results["v5"] = process_meal_v5(meal_description, db)

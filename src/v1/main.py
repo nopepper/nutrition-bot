@@ -18,15 +18,16 @@ agent = Agent(
 )
 
 
+def process_meal(meal_description: str) -> str:
+    return agent.run_sync(meal_description).output
+
+
 def main() -> None:
     console = Console()
     console.print("What did you eat?", style="bold")
     meal_description = input().strip()
-    if not meal_description:
-        console.print("[italic red]No meal description provided. Exiting.[/]")
-        return
 
-    response = agent.run_sync(meal_description).output
+    response = process_meal(meal_description)
 
     console.print(response)
 

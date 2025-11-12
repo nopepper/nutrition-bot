@@ -37,7 +37,6 @@ nutrition_agent = Agent(
 
 
 def search_nutrition(food_request: FoodRequest) -> NutritionInfo:
-    """Search for nutrition information for a single food request."""
     Console().print(f"[green][Searcher Agent][/green] food_request: {food_request}")
     prompt = f"Find nutrition info for:\nName: {food_request.name}\nDetails: {food_request.details}"
     result = nutrition_agent.run_sync(prompt)

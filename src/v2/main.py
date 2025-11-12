@@ -17,27 +17,22 @@ class NutritionInfo(BaseModel):
     carbs: float = Field(description="The amount of carbs in the food item", ge=0)
 
 
-def build_nutrition_agent() -> Agent[None, list[NutritionInfo]]:
-    """Agent that parses a meal description and returns nutrition information."""
-    system_prompt = (
-        "You are a nutrition assistant. The user will describe what they ate. "
-        "Parse the meal description and return a list of NutritionInfo objects with estimated "
-        "nutritional information for each food item. "
-        "Aim to be as accurate as possible based on your knowledge. "
-        "Make sure all values are non-negative and quantity is positive."
-    )
+system_prompt = (
+    "You are a nutrition assistant. The user will describe what they ate. "
+    "Parse the meal description and return a list of NutritionInfo objects with estimated "
+    "nutritional information for each food item. "
+    "Aim to be as accurate as possible based on your knowledge. "
+    "Make sure all values are non-negative and quantity is positive."
+)
 
-    agent = Agent(
-        "anthropic:claude-haiku-4-5",
-        output_type=list[NutritionInfo],
-        system_prompt=system_prompt,
-    )
-
-    return agent
+agent = Agent(
+    "anthropic:claude-haiku-4-5",
+    output_type=list[NutritionInfo],
+    system_prompt=system_prompt,
+)
 
 
 def render_table(console: Console, entries: list[NutritionInfo]) -> None:
-    """Render a formatted table with nutrition information."""
     table = Table(show_header=True, header_style="bold")
     table.add_column("Item", style="cyan", overflow="fold")
     table.add_column("Quantity", style="magenta", overflow="fold")
@@ -73,11 +68,7 @@ def render_table(console: Console, entries: list[NutritionInfo]) -> None:
     console.print(table)
 
 
-def process_meal(
-    meal_description: str,
-) -> list[NutritionInfo]:
-    """Process a meal description and return nutrition info."""
-    agent = build_nutrition_agent()
+def process_meal(meal_description: str) -> list[NutritionInfo]:
     result = agent.run_sync(meal_description)
     return result.output
 
@@ -86,14 +77,8 @@ def main() -> None:
     console = Console()
     console.print("What did you eat?", style="bold")
     meal_description = input().strip()
-    if not meal_description:
-        console.print("[italic red]No meal description provided. Exiting.[/]")
-        return
 
-    # Process meal
     nutrition_info = process_meal(meal_description)
-
-    # Display results
     render_table(console, nutrition_info)
 
 

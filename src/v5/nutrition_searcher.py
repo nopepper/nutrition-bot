@@ -105,7 +105,6 @@ def multiply(
 
 
 def search_nutrition(food_request: FoodRequest, db: FoodDatabase) -> NutritionInfo:
-    """Search for nutrition information for a single food request."""
     Console().print(f"[green][Searcher Agent][/green] food_request: {food_request}")
     state = NutritionAgentState(db=db)
     prompt = f"Find nutrition info for:\nName: {food_request.name}\nDetails: {food_request.details}"
