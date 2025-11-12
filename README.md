@@ -122,3 +122,9 @@ Start with v1 and progress through each version to see:
 ## Development
 
 Each version is self-contained in `src/v{1-5}/` and can be run independently. The helper modules in `src/helper/` provide shared functionality like the food database.
+
+## Further Ideas
+
+- Make the main agent also ask for clarification when needed
+- Confidence estimation and grounding in nutrition database
+- Multiple attempts
