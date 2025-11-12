@@ -1,19 +1,8 @@
-import os
-
-from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelRetry
 from rich.console import Console
 
 from ..helper.food_database import search_foods as search_foods_db
-
-# Load environment variables from .env file
-load_dotenv()
-
-# Load API key from environment
-ANTHROPIC_API_KEY = os.getenv("CLAUDE_API_KEY") or os.getenv("ANTHROPIC_API_KEY")
-if ANTHROPIC_API_KEY:
-    os.environ["ANTHROPIC_API_KEY"] = ANTHROPIC_API_KEY
 
 
 class FoodRequest(BaseModel):
