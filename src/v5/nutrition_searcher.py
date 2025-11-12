@@ -1,8 +1,20 @@
+from dataclasses import dataclass
+
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent, ModelRetry
+from pydantic_ai import Agent, ModelRetry, RunContext
 from rich.console import Console
 
-from ..helper.food_database import search_foods as search_foods_db
+from ..helper.food_database import FoodDatabase
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+@dataclass
+class NutritionAgentState:
+    """State container for the nutrition agent dependencies."""
+
+    db: FoodDatabase
 
 
 class FoodRequest(BaseModel):
@@ -43,14 +55,15 @@ nutrition_agent = Agent(
     "anthropic:claude-haiku-4-5",
     output_type=NutritionInfo,
     system_prompt=nutrition_agent_system_prompt,
+    deps_type=NutritionAgentState,
 )
 
 
-@nutrition_agent.tool_plain
-def search_foods(keywords: str) -> str:
+@nutrition_agent.tool
+def search_foods(keywords: str, ctx: RunContext[NutritionAgentState]) -> str:
     """Search for foods in the database by keywords."""
     Console().print(f"[blue][Search Foods Tool][/blue] keywords: {keywords}")
-    result = search_foods_db(keywords)
+    result = ctx.deps.db.search_foods(keywords)
     return result
 
 
@@ -91,9 +104,10 @@ def multiply(
     )
 
 
-def search_nutrition(food_request: FoodRequest) -> NutritionInfo:
+def search_nutrition(food_request: FoodRequest, db: FoodDatabase) -> NutritionInfo:
     """Search for nutrition information for a single food request."""
     Console().print(f"[green][Searcher Agent][/green] food_request: {food_request}")
+    state = NutritionAgentState(db=db)
     prompt = f"Find nutrition info for:\nName: {food_request.name}\nDetails: {food_request.details}"
-    result = nutrition_agent.run_sync(prompt)
+    result = nutrition_agent.run_sync(prompt, deps=state)
     return result.output

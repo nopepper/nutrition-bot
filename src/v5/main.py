@@ -1,9 +1,12 @@
+from pathlib import Path
+
 from pydantic_ai import Agent
 from rich.console import Console
 from rich.table import Table
 
 from dotenv import load_dotenv
 from .nutrition_searcher import FoodRequest, NutritionInfo, search_nutrition
+from ..helper.food_database import FoodDatabase
 
 load_dotenv()
 
@@ -65,6 +68,7 @@ def render_table(console: Console, entries: list[NutritionInfo]) -> None:
 
 def process_meal(
     meal_description: str,
+    db: FoodDatabase,
 ) -> list[NutritionInfo]:
     """Process a meal description and return food requests and nutrition info."""
     # Agent 1: Parse meal description into food requests
@@ -75,7 +79,7 @@ def process_meal(
     # Agent 2: Look up nutrition for each food request
     nutrition_info = []
     for request in food_requests:
-        info = search_nutrition(request)
+        info = search_nutrition(request, db)
         nutrition_info.append(info)
 
     return nutrition_info
@@ -89,11 +93,18 @@ def main() -> None:
         console.print("[italic red]No meal description provided. Exiting.[/]")
         return
 
-    # Process meal
-    nutrition_info = process_meal(meal_description)
+    # Initialize database
+    data_path = Path(__file__).parent.parent.parent / "data" / "fda_foods.csv"
+    db = FoodDatabase.from_csv(data_path)
 
-    # Display results
-    render_table(console, nutrition_info)
+    try:
+        # Process meal
+        nutrition_info = process_meal(meal_description, db)
+
+        # Display results
+        render_table(console, nutrition_info)
+    finally:
+        db.close()
 
 
 if __name__ == "__main__":

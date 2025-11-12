@@ -2,7 +2,6 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from rich.console import Console
 from rich.table import Table
-
 from dotenv import load_dotenv
 
 load_dotenv()

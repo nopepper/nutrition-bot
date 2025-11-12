@@ -1,8 +1,17 @@
+from pathlib import Path
+
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from rich.console import Console
 
-from ..helper.food_database import search_foods as search_foods_db
+from ..helper.food_database import FoodDatabase
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Global database instance
+_data_path = Path(__file__).parent.parent.parent / "data" / "fda_foods.csv"
+_db = FoodDatabase.from_csv(_data_path)
 
 
 class FoodRequest(BaseModel):
@@ -42,7 +51,7 @@ nutrition_agent = Agent(
 def search_foods(keywords: str) -> str:
     """Search for foods in the database by keywords."""
     Console().print(f"[blue][Search Foods Tool][/blue] keywords: {keywords}")
-    result = search_foods_db(keywords)
+    result = _db.search_foods(keywords)
     return result
 
 

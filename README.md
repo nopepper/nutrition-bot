@@ -1,64 +1,102 @@
 # Nutrition Bot
 
-Minimal command-line assistant that estimates meal nutrition using two Claude AI agents via PydanticAI. Enter one meal description, receive a formatted table with per-item macros and totals, then the program exits.
+A progressive educational project demonstrating PydanticAI concepts through 5 increasingly sophisticated nutrition tracking systems.
 
-## Setup
+## Educational Versions
 
-1. Install dependencies with `uv sync`.
-2. Create a `.env` file with your API key: `CLAUDE_API_KEY=your_key_here`
-3. Run the CLI with `uv run python main.py`.
+This project contains 5 versions showing the evolution from simple LLM conversations to production-ready multi-agent systems:
 
-## Architecture
+- **v1**: Basic agent with string output ("just talk to me")
+- **v2**: Single agent with typed output and validation
+- **v3**: Multi-agent orchestration without tools
+- **v4**: Multi-agent with database search tool
+- **v5**: Full system with tools, database, and clarification
 
-The bot uses two specialized agents working together:
+## Quick Start
 
+1. Install dependencies:
+
+   ```bash
+   uv sync
+   ```
+
+2. Create a `.env` file with your API key:
+
+   ```bash
+   echo "ANTHROPIC_API_KEY=your_key_here" > .env
+   ```
+
+3. Run any version:
+
+   ```bash
+   uv run -m src.v1.main  # Basic conversation
+   uv run -m src.v2.main  # Typed output
+   uv run -m src.v3.main  # Multi-agent
+   uv run -m src.v4.main  # Database search
+   uv run -m src.v5.main  # Full system
+   ```
+
+## Architecture Evolution
+
+### v1: The Intern
+
+```text
+User → Agent → String response
 ```
-User Input: "2 eggs, 1 slice of bread"
-           ↓
-    ┌──────────────────────────────────┐
-    │  Agent 1: Meal Parser (main.py)  │
-    │  - Parses meal description       │
-    │  - Outputs: list[FoodRequest]    │
-    └──────────────────────────────────┘
-           ↓
-    [FoodRequest(name="eggs", quantity="2"),
-     FoodRequest(name="bread", quantity="1 slice")]
-           ↓
-    ┌────────────────────────────────────────────┐
-    │  Agent 2: Nutrition Searcher (per item)    │
-    │  - Uses search_foods tool → CSV database   │
-    │  - Falls back to Claude's knowledge        │
-    │  - Outputs: FoodEntry (with macros)        │
-    └────────────────────────────────────────────┘
-           ↓
-    [FoodEntry(item="Eggs", quantity="2 large", ...),
-     FoodEntry(item="Bread", quantity="1 slice", ...)]
-           ↓
-    Aggregate & Display Table
+
+Simple conversational agent that estimates nutrition conversationally.
+
+### v2: The Bureaucrat
+
+```text
+User → Agent → list[NutritionInfo] → Table
 ```
 
-### Agent 1: Meal Parser (`main.py`)
+Single agent with structured output and validation constraints.
 
-- Takes the user's meal description
-- Parses it into a list of `FoodRequest` objects (name + quantity)
-- Example: "2 eggs, 1 slice of bread" → `[FoodRequest(name="eggs", quantity="2"), FoodRequest(name="bread", quantity="1 slice")]`
+### v3: The Team
 
-### Agent 2: Nutrition Searcher (`nutrition_searcher.py`)
+```text
+User → Parser Agent → list[FoodRequest] → Nutrition Agent → list[NutritionInfo] → Table
+```
 
-- Takes a single `FoodRequest`
-- Uses a `search_foods` tool to query the local CSV database
-- Returns a `FoodEntry` with nutrition info
-- If not in database, uses Claude's knowledge to estimate
-- Called once per food item by Agent 1
+Multi-agent orchestration with typed handoffs.
+
+### v4: The Researcher
+
+```text
+User → Parser Agent → list[FoodRequest] → Nutrition Agent (+ search tool) → list[NutritionInfo] → Table
+```
+
+Adds database search tool for accurate nutrition data.
+
+### v5: The Expert
+
+```text
+User → Parser Agent → list[FoodRequest] → Nutrition Agent (+ tools + clarification) → list[NutritionInfo] → Table
+```
+
+Full system with database, calculation tools, and user clarification.
 
 ## Food Database
 
-Nutrition data comes from `data/foods.csv` (~25 common items). The search tool does simple keyword matching by looping through each item.
+Nutrition data comes from `data/fda_foods.csv` (FDA food database). The search tool uses SQLite FTS5 for fast, accurate lookups.
 
-## Example
+## Example Usage
 
+### v1: Simple conversation
+
+```bash
+$ uv run -m src.v1.main
+What did you eat?
+2 eggs and toast
+You had approximately 2 eggs and toast. That's about 250-300 calories with good protein and carbs. The eggs provide about 12g protein and the toast adds around 15g carbs.
 ```
-$ uv run python main.py
+
+### v5: Full system
+
+```bash
+$ uv run -m src.v5.main
 What did you eat?
 2 eggs, 1 slice of bread, 1 tbsp olive oil
 ┏━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━┳━━━━━━━┓
@@ -71,4 +109,16 @@ What did you eat?
 └───────────┴──────────┴──────────┴─────────┴──────┴───────┘
 ```
 
-Foods not in the database are estimated using Claude's built-in knowledge.
+## Learning Path
+
+Start with v1 and progress through each version to see:
+
+1. **Basic agent usage** (v1)
+2. **Structured output and validation** (v2)
+3. **Multi-agent orchestration** (v3)
+4. **Tool integration** (v4)
+5. **Production patterns** (v5)
+
+## Development
+
+Each version is self-contained in `src/v{1-5}/` and can be run independently. The helper modules in `src/helper/` provide shared functionality like the food database.

@@ -1,6 +1,9 @@
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from rich.console import Console
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 class FoodRequest(BaseModel):

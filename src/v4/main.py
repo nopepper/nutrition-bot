@@ -2,7 +2,11 @@ from pydantic_ai import Agent
 from rich.console import Console
 from rich.table import Table
 
-from .nutrition_searcher import FoodRequest, NutritionInfo, search_nutrition
+from .nutrition_searcher import (
+    FoodRequest,
+    NutritionInfo,
+    search_nutrition,
+)
 from dotenv import load_dotenv
 
 load_dotenv()

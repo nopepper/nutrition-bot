@@ -20,7 +20,10 @@ class FoodDatabase:
 
     @classmethod
     def from_csv(
-        cls, path: Path, show_progress: bool = True, use_cache: bool = True
+        cls,
+        path: Path,
+        show_progress: bool = True,
+        use_cache: bool = True,
     ) -> "FoodDatabase":
         """Load food database from CSV using SQLite FTS5 for fast search."""
         console = Console()
@@ -226,32 +229,3 @@ class FoodDatabase:
             self.close()
         except Exception:
             pass  # Ignore errors during cleanup
-
-
-# Singleton instance
-_food_data_path = Path("/home/robert/nutrition-bot/data/fda_foods.csv")
-_database: FoodDatabase | None = None
-
-
-def _get_database() -> FoodDatabase:
-    """Get or create the singleton database instance."""
-    global _database
-    if _database is None:
-        _database = FoodDatabase.from_csv(_food_data_path)
-    return _database
-
-
-def search_foods(keywords: str, max_results: int = 10) -> str:
-    """Search for foods in the database by keywords. Returns formatted nutrition info.
-
-    This is a global function that uses the singleton FoodDatabase instance.
-
-    Args:
-        keywords: Search keywords to find matching foods
-        max_results: Maximum number of results to return (default: 10)
-
-    Returns:
-        Formatted string with matching foods and their nutrition information
-    """
-    db = _get_database()
-    return db.search_foods(keywords, max_results=max_results)
